@@ -57,3 +57,5 @@ PERUBAHAN V5:
 - "Tur temuan" di peta untuk presentasi, dan tombol "Salin tautan titik".
 Pintasan tambahan: panah kiri/kanan = ganti foto atau langkah tur.
 src/sim.js simulasi bobot; public/data/batas_kelurahan.json batas wilayah.
+
+PERUBAHAN V6: header panel detail di mode perbesar diperbaiki (sebelumnya terjepit), polesan UI (easing dan bayangan berlapis, angka tabular, efek tekan 0.97, cincin fokus, teks seimbang), dan tampilan "Tidak ada titik yang cocok" saat filter tidak menyisakan titik.

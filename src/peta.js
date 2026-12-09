@@ -94,6 +94,7 @@ function counts() {
   const shown = state.titik.filter(f => show(f.properties)).length, c = $('#count-n'); if (c) countUp(c, shown);
   const t = $('#count-t'); if (t) t.textContent = state.titik.length; const b = $('#cnt-titik'); if (b) b.textContent = shown === state.titik.length ? shown : `${shown}/${state.titik.length}`;
   const act = filt.q || filt.jenis || filt.kondisi || filt.kec.size || filt.kelas.size < 3; const r = $('#f-reset'); if (r) r.classList.toggle('show', !!act);
+  const em = $('#empty'); if (em) em.hidden = !(shown === 0 && act);
   const fb = $('#filt-badge'); if (fb) { fb.textContent = [filt.q, filt.jenis, filt.kondisi].filter(Boolean).length + (filt.kec.size ? 1 : 0) + (3 - filt.kelas.size); fb.classList.toggle('on', !!act); }
 }
 const refresh = () => { ['titik', 'drainase', 'area', 'grid', 'kel', 'kecLbl'].forEach(k => L[k] && L[k].changed()); counts(); chips(); };
@@ -290,6 +291,7 @@ export function mountPeta(el) {
    <button class="fab" id="btn-panel">${ICON.layers('#04243b')}Eksplorasi</button>
    <button class="tourbtn" id="tour-b" type="button">${ICON.play('#04243b')}Tur temuan</button>
    <div class="tour" id="tour" hidden role="dialog" aria-label="Tur temuan"><div class="tour-h"><span id="tour-k"></span><button type="button" data-tx aria-label="Akhiri tur (Esc)">${ICON.close('#0a3556')}</button></div><h3 id="tour-t"></h3><p id="tour-d"></p><div class="tour-f"><button type="button" class="btn ghost sm" data-tp>Sebelumnya</button><div class="dots" id="tour-dots"></div><button type="button" class="btn pri sm" data-tn>Berikutnya</button></div></div>
+   <div class="empty" id="empty" hidden><div class="empty-i">${ICON.filter('#0e4f7c')}</div><h3>Tidak ada titik yang cocok</h3><p>Kombinasi filter saat ini tidak menyisakan satu titik pun. Longgarkan filter atau kembali ke semua titik.</p><button type="button" class="btn pri sm" id="empty-r">Reset filter</button></div>
    <div class="chip" id="count"><b id="count-n">0</b> dari <span id="count-t">0</span> titik tampil</div>
    <div class="lgd" id="lgd">${legendHTML()}</div></div>
   <aside class="drawer" id="drawer" aria-live="polite"></aside></div>`;
@@ -375,6 +377,7 @@ export function mountPeta(el) {
     const ed = e.target.closest('[data-edit]'); if (ed) openEdit(ed.dataset.edit);
   });
   $('#dr-bd').addEventListener('click', closeDrawer);
+  $('#empty-r').addEventListener('click', () => $('#f-reset').click());
   $('#tour-b').addEventListener('click', () => (tour.on ? tourEnd() : tourStart()));
   $('#tour').addEventListener('click', e => { if (e.target.closest('[data-tx]')) tourEnd(); else if (e.target.closest('[data-tp]')) tourGo(-1); else if (e.target.closest('[data-tn]')) tourGo(1); });
   document.addEventListener('keydown', e => {

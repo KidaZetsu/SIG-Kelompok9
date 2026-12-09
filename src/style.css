@@ -224,3 +224,24 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--aqua);box-s
 
 .peta{overflow:clip}.drawer{overflow:clip}.dr-b{overflow-y:auto;overflow-x:hidden}
 .drawer .dr-x,.drawer .dr-ex{background:rgba(255,255,255,.18);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.3)}.drawer .dr-x:hover{background:rgba(229,72,77,.85)}.drawer .dr-ex:hover{background:rgba(25,195,214,.6)}
+/* v6: perbaikan header mode perbesar */
+.peta.dr-big .dr-b{grid-template-rows:max-content;grid-auto-rows:max-content}
+.peta.dr-big .dr-h{min-height:max-content;align-self:start}
+
+/* ===== v6: polesan (charles-polish + design-tips) ===== */
+:root{--out:cubic-bezier(.32,.72,0,1);--io:cubic-bezier(.77,0,.175,1);
+ --sh1:0 1px 1px rgba(6,38,64,.05),0 2px 2px rgba(6,38,64,.05),0 4px 4px rgba(6,38,64,.05);
+ --sh2:0 1px 1px rgba(6,38,64,.05),0 2px 2px rgba(6,38,64,.05),0 4px 4px rgba(6,38,64,.05),0 8px 8px rgba(6,38,64,.05),0 16px 16px rgba(6,38,64,.05);
+ --sh3:0 2px 2px rgba(6,38,64,.05),0 4px 4px rgba(6,38,64,.05),0 8px 8px rgba(6,38,64,.06),0 16px 16px rgba(6,38,64,.06),0 32px 32px rgba(6,38,64,.06)}
+h1,h2,h3{text-wrap:balance;letter-spacing:-.01em}p,li,dd{text-wrap:pretty}
+.cn,.big-n,.hero-s b,.kpi b,.gauge b,td,.dl,.sim-k b,.cellst b,.gal-c,.lb-c,#count-n,#count-t,.mem em,.wc b,.sv,.sl b{font-variant-numeric:tabular-nums}
+:where(button,.btn,a.btn,.wc,.qi,.seg button,.nav a):active{scale:.97}
+:where(a,button,input,select,summary,[tabindex]):focus-visible{outline:2px solid var(--aqua2);outline-offset:2px;border-radius:10px}
+.drawer.open .dr-b>*{animation-duration:var(--t2)}
+.dr-h{padding-right:112px}.drawer .dr-x,.drawer .dr-ex{top:16px;width:42px;height:42px;border-radius:13px}.drawer .dr-ex{right:66px}.drawer .dr-x{right:16px}
+.dr-h h2{line-height:1.2}.dr-h .tags{margin-right:0}
+.empty{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:4;width:min(340px,calc(100% - 40px));text-align:center;background:rgba(255,255,255,.96);border-radius:22px;padding:24px 22px;box-shadow:var(--sh3);border:1px solid rgba(25,195,214,.35);animation:up var(--t3) var(--out)}
+.empty[hidden]{display:none}.empty-i{width:54px;height:54px;border-radius:50%;margin:0 auto 10px;background:#e9fafc;display:grid;place-items:center}.empty-i svg{width:26px;height:26px}.empty h3{margin:0 0 6px}.empty p{margin:0 0 14px;color:var(--mut);font-size:.88rem}
+.card,.hero-s div{will-change:auto}
+@media (hover:none){.card:hover,.hero-s div:hover,.wc:hover,.mem button:hover,.gal-th button:hover,.tourbtn:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.empty,.inf{animation:none}}
