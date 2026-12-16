@@ -1,3 +1,4 @@
+import { IC, contours } from './icons2.js';
 import { state } from './store.js';
 import { ringkas, prioritas, perRuas, perWilayah, kawasanPadat, kesimpulan, rekomendasi } from './analysis.js';
 import { renderSim } from './sim.js';
@@ -9,8 +10,8 @@ let el, body;
 export function mountDashboard(root) {
   el = root;
   if (!$('#db-body', el)) {
-    el.innerHTML = `<div class="band" id="db-band"><div class="wrap"><header class="pg-h"><div><p class="eyebrow lt">Keluaran analisis</p><h1>Dashboard keputusan</h1><p class="mut">Ringkasan hasil weighted overlay dari seluruh titik survei. Angka ikut berubah bila admin mengedit data.</p></div><div class="exp"><button class="btn ghost-lt" id="dl">${ICON.download('#fff')}Prioritas (CSV)</button><button class="btn ghost-lt" id="dg">${ICON.download('#fff')}Hasil titik (GeoJSON)</button></div></header></div></div><div class="wrap dash pull" id="db-body"></div>`;
-    water($('#db-band')); $('#dl', el).onclick = csv; $('#dg', el).onclick = geojson;
+    el.innerHTML = `<div class="band" id="db-band">${contours(5, 9, 1200, 420)}<div class="wrap"><header class="pg-h"><div><h1>Dashboard keputusan</h1><p class="mut">Ringkasan hasil weighted overlay dari seluruh titik survei. Angka ikut berubah bila admin mengedit data.</p></div><div class="exp"><button class="btn ghost-lt" id="dl">${IC.unduh}Prioritas (CSV)</button><button class="btn ghost-lt" id="dg">${IC.unduh}Hasil titik (GeoJSON)</button></div></header></div></div><div class="wrap dash pull" id="db-body"></div>`;
+    water($('#db-band'), { tone: 'flat' }); $('#dl', el).onclick = csv; $('#dg', el).onclick = geojson;
   }
   body = $('#db-body', el); render();
 }
@@ -34,14 +35,14 @@ function render() {
   const T = state.titik.map(f => f.properties), r = ringkas(T), pr = prioritas(T).slice(0, 10), ruas = perRuas(T).slice(0, 6), kp = kawasanPadat(state.grid, 3), ks = kesimpulan(T, state.grid), wl = perWilayah(T), maxN = Math.max(...wl.map(x => x.n), 1);
   const pct = k => (r.n ? r.kelas[k] / r.n * 100 : 0), maxR = Math.max(...ruas.map(x => x.rata), 3);
   body.innerHTML = `<div class="kpis">
-   <div class="kpi rv"><div class="ki">${ICON.pin('#fff')}</div><span>Titik survei</span><b data-n="${r.n}">0</b><small>${r.jenis.Genangan} genangan · ${r.jenis['Drainase Tersumbat']} tersumbat</small></div>
-   <div class="kpi hot rv"><div class="ki">${ICON.genangan('#fff')}</div><span>Kerawanan Tinggi</span><b data-n="${r.kelas.Tinggi}">0</b><small>${pct('Tinggi').toFixed(0)}% dari seluruh titik</small></div>
-   <div class="kpi rv"><div class="ki">${ICON.home('#fff')}</div><span>Rumah terdampak</span><b data-n="${r.rumah}">0</b><small>estimasi kelompok</small></div>
-   <div class="kpi rv"><div class="ki">${ICON.chart('#fff')}</div><span>Rata-rata skor</span><b data-n="${r.rata}" data-d="2">0</b><small>skala 1 sampai 3</small></div></div>
+   <div class="kpi rv"><div class="ki">${IC.titik}</div><span>Titik survei</span><b data-n="${r.n}">0</b><small>${r.jenis.Genangan} genangan, ${r.jenis['Drainase Tersumbat']} tersumbat</small></div>
+   <div class="kpi hot rv"><div class="ki">${IC.naik}</div><span>Kerawanan Tinggi</span><b data-n="${r.kelas.Tinggi}">0</b><small>${pct('Tinggi').toFixed(0)}% dari seluruh titik</small></div>
+   <div class="kpi rv"><div class="ki">${IC.rumah}</div><span>Rumah terdampak</span><b data-n="${r.rumah}">0</b><small>estimasi kelompok</small></div>
+   <div class="kpi rv"><div class="ki">${IC.skor}</div><span>Rata-rata skor</span><b data-n="${r.rata}" data-d="2">0</b><small>skala 1 sampai 3</small></div></div>
   <div class="cols">
    <section class="card rv"><h2>Sebaran kelas kerawanan</h2><div class="donut">${donut(r)}<ul class="leg">${['Tinggi', 'Sedang', 'Rendah'].map(k => `<li><i class="dot ${k}"></i>${k}<b>${r.kelas[k]}</b></li>`).join('')}</ul></div>
     <h3 class="sp">Kelas menurut jenis titik</h3><table class="tbl"><thead><tr><th>Jenis</th><th>Tinggi</th><th>Sedang</th><th>Rendah</th></tr></thead><tbody>${['Genangan', 'Drainase Tersumbat'].map(j => `<tr><td>${j}</td>${['Tinggi', 'Sedang', 'Rendah'].map(k => `<td>${T.filter(p => p.Jenis === j && p.Kelas_Kerawanan === k).length}</td>`).join('')}</tr>`).join('')}</tbody></table></section>
-   <section class="card rv"><h2>Ruas paling rawan</h2><ul class="bars">${ruas.map(x => `<li><div><span>${esc(x.nama)}</span><b>${x.rata.toFixed(2)}</b></div><i style="--w:${x.rata / maxR * 100}%" class="${x.rata > 2.33 ? 'Tinggi' : x.rata >= 1.67 ? 'Sedang' : 'Rendah'}"></i><small>${x.n} titik · ${x.rumah} rumah</small></li>`).join('')}</ul></section></div>
+   <section class="card rv"><h2>Ruas paling rawan</h2><ul class="bars">${ruas.map(x => `<li><div><span>${esc(x.nama)}</span><b>${x.rata.toFixed(2)}</b></div><i style="--w:${x.rata / maxR * 100}%" class="${x.rata > 2.33 ? 'Tinggi' : x.rata >= 1.67 ? 'Sedang' : 'Rendah'}"></i><small>${x.n} titik, ${x.rumah} rumah</small></li>`).join('')}</ul></section></div>
   <section class="card rv"><div class="card-h"><h2>Prioritas penanganan</h2><small class="mut">10 titik teratas menurut skor, lalu rumah terdampak</small></div>
    <div class="tbl-w"><table class="tbl"><thead><tr><th>#</th><th>Titik</th><th>Skor</th><th>Kelas</th><th>Rumah</th><th>Rekomendasi utama</th><th></th></tr></thead><tbody>${pr.map((p, i) => `<tr><td><span class="rk2">${i + 1}</span></td><td><b>${esc(p.Kode)}</b><br><small>${esc(p.Alamat || p.Nama_Asli)}</small></td><td><b>${p.Skor_Kerawanan.toFixed(2)}</b></td><td><span class="tag ${p.Kelas_Kerawanan}">${p.Kelas_Kerawanan}</span></td><td>${p.Rumah_Terdampak}</td><td class="rc">${esc(rekomendasi(p)[0])}</td><td><a class="lnk" href="#peta/${p.Kode}">Lihat di peta</a></td></tr>`).join('')}</tbody></table></div></section>
   <section class="card rv"><div class="card-h"><h2>Perbandingan antar kecamatan</h2><small class="mut">Titik dicocokkan ke batas kelurahan (spatial join)</small></div>

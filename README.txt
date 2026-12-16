@@ -59,3 +59,18 @@ Pintasan tambahan: panah kiri/kanan = ganti foto atau langkah tur.
 src/sim.js simulasi bobot; public/data/batas_kelurahan.json batas wilayah.
 
 PERUBAHAN V6: header panel detail di mode perbesar diperbaiki (sebelumnya terjepit), polesan UI (easing dan bayangan berlapis, angka tabular, efek tekan 0.97, cincin fokus, teks seimbang), dan tampilan "Tidak ada titik yang cocok" saat filter tidak menyisakan titik.
+
+V7 (desain): cincin tepi translucent, outline 10% pada foto, radius konsentris, tracking tipografi, tabular-nums,
+hover hanya pointer halus, press 0.97, area tap 44px, fokus terlihat, kontras teks sekunder, exit lebih cepat, skala z-index, skeleton/error state.
+Update Vercel: git add . && git commit -m "v7" && git push (atau vercel --prod). Lalu Ctrl+Shift+R.
+
+V8 (Beranda baru): hero dengan peta SVG hidup dari data (titik berdenyut, saluran tergambar), judul animasi per kata,
+ticker, bento (donat, batang per kecamatan, top prioritas), spotlight kursor, timeline alur kerja, band ajakan. File baru: src/home2.js
+
+V9 (desain baru, hanya Beranda/Dashboard/Metode; Peta tidak diubah):
+- src/style2.css (gaya baru, semua dicakup ke tiga halaman), src/home3.js (judul air naik, lembar peta, tabung ukur, rambu ukur, pipa alur), src/icons2.js (ikon custom + kontur).
+- Font baru: Big Shoulders Display + Public Sans (dimuat dari Google Fonts di index.html).
+Update Vercel: git add . && git commit -m "v9" && git push, lalu Ctrl+Shift+R.
+
+V10 (perbaikan dari audit): bentrok nama kelas .tags (header detail Peta), header terpotong di HP,
+KPI/tabel Dashboard di layar kecil, teks ILB dikembalikan, rambu ukur hanya tampil di layar >=1366px.

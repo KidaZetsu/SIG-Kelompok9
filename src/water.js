@@ -13,9 +13,9 @@ export function water(host, { tone = 'deep' } = {}) {
     g.beginPath(); g.ellipse(x, y + 1.5, rad, rad * 0.42, 0, 0, 6.2832); g.strokeStyle = `rgba(255,255,255,${a * 0.35})`; g.lineWidth = lw * 0.5; g.stroke();
   }
   function draw(t) {
-    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, pal[0]); gr.addColorStop(0.55, pal[1]); gr.addColorStop(1, pal[2]); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    if (tone === 'flat') { g.fillStyle = '#062640'; g.fillRect(0, 0, w, h); } else { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, pal[0]); gr.addColorStop(0.55, pal[1]); gr.addColorStop(1, pal[2]); g.fillStyle = gr; g.fillRect(0, 0, w, h); }
     g.globalCompositeOperation = 'lighter';
-    for (let i = 0; i < 4; i++) { // pita cahaya
+    for (let i = 0; i < (tone === 'flat' ? 0 : 4); i++) { // pita cahaya
       g.beginPath(); const by = h * (0.2 + i * 0.22), amp = 14 + i * 5, f = 0.004 + i * 0.0012, sp = 0.00035 * (i % 2 ? -1 : 1);
       for (let x = 0; x <= w; x += 16) { const y = by + Math.sin(x * f + t * sp * 2 + i) * amp + Math.sin(x * f * 2.3 - t * sp) * amp * 0.4; x ? g.lineTo(x, y) : g.moveTo(x, y); }
       g.strokeStyle = 'rgba(120,225,245,0.045)'; g.lineWidth = 34; g.stroke();
